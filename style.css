@@ -1,0 +1,93 @@
+:root {
+  --bg: #f4f7fa;
+  --fg: #333;
+  --bot-bg: #4a76a8;
+  --bot-fg: #fff;
+  --user-bg: #e1ffc7;
+  --user-fg: #000;
+}
+
+/* Dark mode overrides */
+.dark {
+  --bg: #1e1e1e;
+  --fg: #ddd;
+  --bot-bg: #2e5a8a;
+  --bot-fg: #fff;
+  --user-bg: #3a3a3a;
+  --user-fg: #fff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: sans-serif;
+  height: 100vh;
+  display: flex; justify-content: center; align-items: center;
+}
+.chat-container {
+  width: 360px; max-width: 100%;
+  background: var(--bg);
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+  overflow: hidden; display: flex; flex-direction: column;
+}
+header {
+  background: var(--bot-bg); color: var(--bot-fg);
+  padding: 12px; display: flex; justify-content: space-between; align-items: center;
+}
+header h1 { font-size: 1.2rem; }
+#theme-toggle {
+  background: none; border: none; color: inherit; cursor: pointer;
+  font-size: 1.2rem;
+}
+
+#chat-log {
+  flex: 1; overflow-y: auto; list-style: none; padding: 12px;
+}
+.message {
+  display: flex; margin-bottom: 10px;
+}
+.message .avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background-size: cover; margin-right: 8px;
+}
+.message .bubble {
+  max-width: 80%;
+  padding: 8px 12px; border-radius: 12px; position: relative;
+  font-size: 0.9rem; line-height: 1.4;
+}
+.message.user { justify-content: flex-end; }
+.message.user .bubble {
+  background: var(--user-bg); color: var(--user-fg);
+  border-bottom-right-radius: 2px;
+}
+.message.bot { justify-content: flex-start; }
+.message.bot .bubble {
+  background: var(--bot-bg); color: var(--bot-fg);
+  border-bottom-left-radius: 2px;
+}
+.timestamp {
+  font-size: 0.7rem; opacity: 0.6; margin-top: 2px;
+  text-align: right;
+}
+#typing-indicator {
+  display: none; padding: 4px 12px; font-size: 0.9rem; color: var(--fg);
+}
+.dots::after { content: ""; animation: blink 1s infinite; }
+@keyframes blink { 0%,100% { content: "." } 33% { content: ".." } 66% { content: "..." } }
+
+.input-row {
+  display: flex; border-top: 1px solid #ccc;
+}
+#voice-btn, #send-btn {
+  background: var(--bot-bg); color: var(--bot-fg);
+  border: none; padding: 0 12px; cursor: pointer;
+}
+#voice-btn { width: 40px; }
+#send-btn { min-width: 60px; }
+#user-input {
+  flex: 1; border: none; padding: 12px; font-size: 1rem;
+  background: var(--bg); color: var(--fg);
+}
+#send-btn:hover, #voice-btn:hover { background: #365c80; }

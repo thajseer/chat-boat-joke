@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MiniBot Web 🤖</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="chat-container">
+    <header>
+      <h1>MiniBot</h1>
+      <button id="theme-toggle">🌙</button>
+    </header>
+    <ul id="chat-log"></ul>
+    <div id="typing-indicator">MiniBot is typing<span class="dots">...</span></div>
+    <div class="input-row">
+      <button id="voice-btn" title="Speak"><svg width="24" height="24"><path d="M12 1v11m0 0c-1.66 0-3-1.34-3-3V3a3 3 0 0 1 6 0v5c0 1.66-1.34 3-3 3zm6 0v-2m-12 2v-2m9.47 9.47A7.001 7.001 0 0 0 19 12h-2a5 5 0 0 1-5 5v2a7 7 0 0 0 4.47-1.53z"/></svg></button>
+      <input id="user-input" type="text" placeholder="Say something…" autofocus />
+      <button id="send-btn">Send</button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
