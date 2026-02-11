@@ -2,24 +2,71 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>MiniBot Web 🤖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskBloom • Beautiful To-Do App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="chat-container">
-    <header>
-      <h1>MiniBot</h1>
-      <button id="theme-toggle">🌙</button>
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Plan your day</p>
+        <h1>TaskBloom</h1>
+      </div>
+      <button id="themeToggle" class="icon-button" aria-label="Toggle theme">🌙</button>
     </header>
-    <ul id="chat-log"></ul>
-    <div id="typing-indicator">MiniBot is typing<span class="dots">...</span></div>
-    <div class="input-row">
-      <button id="voice-btn" title="Speak"><svg width="24" height="24"><path d="M12 1v11m0 0c-1.66 0-3-1.34-3-3V3a3 3 0 0 1 6 0v5c0 1.66-1.34 3-3 3zm6 0v-2m-12 2v-2m9.47 9.47A7.001 7.001 0 0 0 19 12h-2a5 5 0 0 1-5 5v2a7 7 0 0 0 4.47-1.53z"/></svg></button>
-      <input id="user-input" type="text" placeholder="Say something…" autofocus />
-      <button id="send-btn">Send</button>
-    </div>
-  </div>
+
+    <section class="card composer">
+      <form id="todoForm" autocomplete="off">
+        <label for="todoInput" class="sr-only">Add a task</label>
+        <input id="todoInput" name="todo" type="text" maxlength="120" placeholder="What do you need to do today?" required />
+        <button type="submit">Add Task</button>
+      </form>
+    </section>
+
+    <section class="card controls">
+      <div class="filters" role="tablist" aria-label="Task filters">
+        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="filter-btn" data-filter="active" role="tab" aria-selected="false">Active</button>
+        <button class="filter-btn" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+      </div>
+      <button id="clearCompleted" class="ghost-btn">Clear Completed</button>
+    </section>
+
+    <section class="card stats" aria-live="polite">
+      <p><strong id="tasksLeft">0</strong> tasks left</p>
+      <div class="progress-track" aria-hidden="true">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+      <p class="progress-label" id="progressLabel">0% completed</p>
+    </section>
+
+    <section class="card task-list-panel">
+      <ul id="todoList" class="todo-list" aria-label="To-do list"></ul>
+      <p id="emptyState" class="empty-state">No tasks yet. Add one above ✨</p>
+    </section>
+  </main>
+
+  <template id="todoItemTemplate">
+    <li class="todo-item">
+      <label class="check-wrap">
+        <input type="checkbox" class="toggle" />
+        <span class="checkmark"></span>
+      </label>
+      <div class="todo-content">
+        <p class="todo-text"></p>
+        <time class="todo-time"></time>
+      </div>
+      <div class="item-actions">
+        <button class="ghost-btn edit-btn" type="button">Edit</button>
+        <button class="ghost-btn delete-btn" type="button">Delete</button>
+      </div>
+    </li>
+  </template>
+
   <script src="script.js"></script>
 </body>
 </html>
